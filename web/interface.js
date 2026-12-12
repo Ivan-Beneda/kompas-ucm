@@ -148,10 +148,10 @@ export function expandMap(label, closeLabel) {
 
 export function localPlan(key, valid) {
   try {
-    const stored = JSON.parse(localStorage.getItem(key) || '[]');
-    return valid(stored) ? stored : [];
+    const stored = JSON.parse(localStorage.getItem(key) ?? '[]');
+    return valid(stored) ? stored : null;
   } catch {
-    return [];
+    return null;
   }
 }
 

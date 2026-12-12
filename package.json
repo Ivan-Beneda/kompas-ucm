@@ -2,7 +2,8 @@
   "name": "kompas-ucm",
   "version": "1.0.0",
   "private": true,
-  "author": "Ivan Beneda",
+  "homepage": "https://ivan-beneda.vezen.chatgpt.site/?p=kompas-ucm",
+  "repository": "github:Ivan-Beneda/kompas-ucm",
   "description": "Independent bilingual campus guide and room code interpreter for UCM students, with an offline illustrated map and a personal itinerary",
   "type": "module",
   "engines": {

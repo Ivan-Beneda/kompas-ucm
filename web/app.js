@@ -47,8 +47,9 @@ async function start() {
   const storage = 'kompas-ucm.stops/1';
   const imported = readLink(location.hash, index);
   let shared = imported?.plan;
-  let plan = localPlan(storage, validPlan),
-    saved = true,
+  const loaded = localPlan(storage, validPlan);
+  let plan = loaded ?? [],
+    saved = loaded !== null,
     toPrint = null;
   let view = imported?.to
     ? imported
@@ -352,21 +353,85 @@ async function start() {
     }
   }
 
-  function savePlan(next, focus) {
-    if (!validPlan(next)) return;
+  let saving = false;
+  function setPlan(next) {
     plan = next;
-    saved = persist(storage, plan);
     $('total').textContent = String(plan.length);
     // Keep the original trigger so native dialog focus returns to it.
     const previous = $('destination').querySelector('.route-actions > button');
     const nextButton = document.createElement('template');
     nextButton.innerHTML = saveButton();
     previous.replaceChildren(...nextButton.content.firstElementChild.childNodes);
+  }
+
+  function showUpdate(current, conflict = false) {
+    const modal = $('modal');
+    const ownPlan = modal.classList.contains('plan-dialog') && !modal.querySelector('[data-action="import"]');
+    const confirming = modal.querySelector('[data-action="clear-plan"],[data-action="accept"],[data-action="add-target"]');
+    const choice = $('another')?.value;
+    const choosing = document.activeElement === $('another');
+    setPlan(current);
+    const message = t(
+      'Plán sa zmenil v inej karte. Skontroluj aktuálne poradie miest.',
+      'Another tab changed the plan. Review the current order of stops.'
+    );
+    if (!conflict && !(modal.open && (ownPlan || confirming))) return announce(message);
+
+    // Rebuild an open list or retire a confirmation tied to the old order.
     showPlan();
-    if (focus) {
-      const row = $('modal').querySelector(focus);
-      row?.focus({ preventScroll: true });
-      row?.scrollIntoView({ block: 'nearest' });
+    const list = modal.querySelector('.dialog-body');
+    const retry = shared ? action('preview', t('Zdieľaný plán', 'Shared plan'), '', 'secondary') : '';
+    list.insertAdjacentHTML('afterbegin', '<div id="plan-update" role="status">' + warning(message) + retry + '</div>');
+    const select = $('another');
+    if (select && choice && choice !== plan.at(-1)) select.value = choice;
+    if (choosing && select) select.focus({ preventScroll: true });
+  }
+  function syncPlan() {
+    if (!saved || saving) return;
+    const current = localPlan(storage, validPlan);
+    if (current && JSON.stringify(current) !== JSON.stringify(plan)) showUpdate(current);
+  }
+  window.addEventListener('storage', (event) => {
+    if (event.key === storage || event.key === null) syncPlan();
+  });
+  window.addEventListener('pageshow', syncPlan);
+
+  async function savePlan(next, focus) {
+    if (!validPlan(next) || saving) return false;
+    saving = true;
+    document.body.dataset.saving = 'true';
+    try {
+      // Re-read inside the per-plan lock. A storage event can arrive after
+      // the click, and a reorder or replacement only applies to its old list.
+      const write = () => {
+        if (!saved) return null;
+        const current = localPlan(storage, validPlan);
+        if (current && JSON.stringify(current) !== JSON.stringify(plan)) return current;
+        saved = current !== null && persist(storage, next);
+        return null;
+      };
+      let conflict;
+      try {
+        conflict = navigator.locks?.request ? await navigator.locks.request(storage, write) : write();
+      } catch {
+        // A sandbox may block both storage and locks. Keep the in-tab copy.
+        saved = false;
+      }
+      if (conflict) {
+        showUpdate(conflict, true);
+        return false;
+      }
+      setPlan(next);
+      showPlan();
+      if (focus) {
+        const row = $('modal').querySelector(focus);
+        row?.focus({ preventScroll: true });
+        row?.scrollIntoView({ block: 'nearest' });
+      }
+      return true;
+    } finally {
+      saving = false;
+      delete document.body.dataset.saving;
     }
   }
 
@@ -476,9 +541,8 @@ async function start() {
         '</div>'
     );
   }
-  function accept() {
-    if (!validPlan(shared, 2)) return;
-    savePlan([...shared]);
+  async function accept() {
+    if (!validPlan(shared, 2) || !(await savePlan([...shared]))) return;
     shared = null;
     history.replaceState(null, '', location.pathname + '?lang=' + language);
   }

@@ -34,7 +34,7 @@ $env:CHANNEL = 'msedge'
 npm run test:browser
 ```
 
-[Testy v Playwright](../tests/browser.mjs) spustia lokálny server na voľnom porte. Pokrývajú sedem scenárov.
+[Testy v Playwright](../tests/browser.mjs) spustia lokálny server na voľnom porte. Pokrývajú osem scenárov.
 
 1. Hľadanie cez klávesnicu, diakritika, odkaz na správnu legendu, konflikt čísel a nasmerovanie na regionálny spoj.
 2. Zmena tempa, vynechanie schodov, pohyb po mape, návrat k výrezu, prepnutie cieľa aj výmena smeru.
@@ -43,6 +43,9 @@ npm run test:browser
 5. Nedostupné API, zakázané úložisko a tlačové zobrazenie samostatnej trasy a plánu.
 6. Výpadok mapového súboru so zachovaným vyhľadávaním a zdrojmi.
 7. Portfólio s vloženou aplikáciou rovnakej domény. Sleduje sa správa `lab-height` po načítaní a zmene šírky a poloha dialógu v zobrazenom výreze.
+8. Dve karty s rovnakým plánom v slovenčine a angličtine. Zmena v druhej karte zachová vybrané ďalšie miesto a zruší staré potvrdenie vyprázdnenia. Skúška súbehu podrží zámok Web Locks, kým obe karty nezačnú zapisovať rovnakú verziu. Druhá úprava čaká na nové potvrdenie. Doplnené 13. 12. 2026.
+
+Karty pred zápisom porovnávajú aktuálne poradie s poslednou načítanou verziou. Prehliadače s podporou Web Locks vykonávajú porovnanie a zápis pod spoločným zámkom. Bez tejto podpory zostáva kontrola aktuálneho poradia, ktorá pri súčasnom zápise neposkytuje rovnakú záruku.
 
 Každý scenár sleduje chyby stránky aj odchádzajúce požiadavky. Pri hľadaní sa použije syntetický vstup. Test zlyhá, ak sa objaví v URL, hlavičke alebo tele požiadavky. Na kontrolu nasadenej verzie nastav `QA_BASE` na koreň domény, napríklad `https://ivan-beneda.vezen.chatgpt.site`. Testy doplnia cestu `/play/kompas-ucm/`. Samostatná lokálna skúška vloženého rámca sa v tomto režime preskočí.
 

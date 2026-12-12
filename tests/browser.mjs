@@ -19,13 +19,17 @@ after(async () => {
 });
 
 async function withPage(run) {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 880 }, reducedMotion: 'reduce' });
+  const context = await browser.newContext({ viewport: { width: 1280, height: 880 }, reducedMotion: 'reduce' });
+  if (!remote) await context.route('**/*', (r) =>
+    new URL(r.request().url()).origin === new URL(base).origin ? r.continue() : r.abort()
+  );
+  const page = await context.newPage();
   page.setDefaultTimeout(20000);
   const errors = [],
     requests = [];
   const privateProbe = /ZZDEVICE7312|unlisted-input-check/iu;
-  page.on('pageerror', (e) => errors.push(e.message));
-  page.on('request', (r) =>
+  context.on('weberror', (e) => errors.push(e.error().message));
+  context.on('request', (r) =>
     requests.push({
       method: r.method(),
       url: r.url(),
@@ -36,10 +40,10 @@ async function withPage(run) {
     })
   );
   const q = (sel) => page.locator(sel);
-  const act = (key, selector = '') =>
-    q(selector + '[data-action="' + key + '"]:visible')
-      .first()
-      .click();
+  const act = async (key, selector = '') => {
+    await q(selector + '[data-action="' + key + '"]:visible').first().click();
+    await page.waitForFunction(() => !document.body.dataset.saving);
+  };
   const go = async (tail = '?lang=sk') => {
     await page.goto(base + tail, { waitUntil: 'domcontentloaded' });
     await q('body[data-ready=true]').waitFor();
@@ -87,7 +91,7 @@ async function withPage(run) {
       );
     }
   } finally {
-    await page.close();
+    await context.close();
   }
 }
 
@@ -216,6 +220,72 @@ test('Plans save public place IDs only. Shared previews require an explicit impo
     await act('clear-plan');
     assert.equal(await stored(), '[]');
     await check();
+  }));
+
+test('Two tabs share new stops without replacing pending edits or a newer itinerary', () =>
+  withPage(async ({ page, q, act, go, check }) => {
+    await go('?lang=sk');
+    const other = await page.context().newPage();
+    await other.goto(base + '?lang=en');
+    await other.locator('body[data-ready=true]').waitFor();
+    const pick = (p, key) => p.locator('[data-action="' + key + '"]:visible').first().click();
+    const waitForTotal = (p, count) => p.waitForFunction(
+      (n) => document.querySelector('#total').textContent === String(n) && !document.body.dataset.saving,
+      count
+    );
+    const read = () => page.evaluate(() => JSON.parse(localStorage.getItem('kompas-ucm.stops/1')));
+    await act('save');
+    await waitForTotal(other, 2);
+    await q('#another').selectOption('vjame');
+    await other.locator('#to').selectOption('smartlab');
+    await pick(other, 'save');
+    await pick(other, 'add-target');
+    await waitForTotal(page, 3);
+    assert.equal(await q('#another').inputValue(), 'vjame');
+    await act('append');
+    await waitForTotal(other, 4);
+    assert.deepEqual(await read(), ['station', 'herdu', 'smartlab', 'vjame']);
+
+    // An open confirmation must never apply to a different sequence.
+    await act('ask-clear');
+    await other.locator('#another').selectOption('skladova');
+    await pick(other, 'append');
+    await waitForTotal(page, 5);
+    assert.equal(await q('[data-action=clear-plan]').count(), 0);
+    assert.match(await q('#plan-update').innerText(), /inej karte/);
+    await page.setViewportSize({ width: 288, height: 720 });
+    await check();
+
+    // Hold the lock until both tabs have started a write from the same five stops.
+    if (await page.evaluate(() => Boolean(navigator.locks?.request))) {
+      await q('#another').selectOption('hajdoczyho');
+      await other.locator('#another').selectOption('bucianska');
+      await page.evaluate(() => new Promise((ok) => {
+        navigator.locks.request('kompas-ucm.stops/1', () => new Promise((release) => {
+          window.releaseTestLock = release;
+          ok();
+        }));
+      }));
+      try {
+        await pick(page, 'append');
+        await pick(other, 'append');
+        assert.equal((await read()).length, 5);
+      } finally {
+        await page.evaluate(() => window.releaseTestLock());
+      }
+      await waitForTotal(page, 6);
+      await waitForTotal(other, 6);
+      const winner = (await read()).at(-1);
+      assert.ok(['hajdoczyho', 'bucianska'].includes(winner));
+      const retry = winner === 'hajdoczyho' ? other : page;
+      const pending = winner === 'hajdoczyho' ? 'bucianska' : 'hajdoczyho';
+      assert.match(await retry.locator('#plan-update').innerText(), /Another tab|inej karte/);
+      assert.equal(await retry.locator('#another').inputValue(), pending);
+      await pick(retry, 'append');
+      await waitForTotal(page, 7);
+      await waitForTotal(other, 7);
+      assert.deepEqual((await read()).slice(-2), [winner, pending]);
+    }
   }));
 
 test('Bilingual phone, tablet and desktop layouts keep pins, dialogs and controls apart', () =>
