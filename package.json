@@ -1,0 +1,19 @@
+{
+  "name": "kompas-ucm",
+  "version": "1.0.0",
+  "private": true,
+  "author": "Ivan Beneda",
+  "description": "Independent bilingual campus guide and room code interpreter for UCM students, with an offline illustrated map and a personal itinerary",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node --test tests/browser.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

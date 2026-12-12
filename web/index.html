@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="sk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ebd24b" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Kompas UCM · Mapa budov a učební</title>
+    <meta
+      name="description"
+      content="Nezávislá mapa pre študentov UCM. Vyhľadaj budovu alebo kód učebne, porovnaj pešie presuny a zostav si vlastný plán."
+    />
+    <link rel="icon" href="./mark.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="./encode-sans-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="./encode-sans-condensed-latin-800-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./map.css" />
+  </head>
+  <body>
+    <main id="app">
+      <div id="loading" role="status"><img src="./mark.svg" width="46" height="46" alt="" /> Kompas UCM</div>
+      <noscript
+        >Na interaktívnu mapu je potrebný JavaScript. / The interactive map requires JavaScript.</noscript
+      >
+      <header hidden id="mast"></header>
+      <div hidden id="workspace">
+        <section id="lookup"></section>
+        <section id="directions"></section>
+        <section id="estimate"></section>
+        <section id="plot">
+          <div id="map"></div>
+          <div id="regional" hidden></div>
+        </section>
+        <section id="destination"></section>
+      </div>
+      <footer hidden></footer>
+      <div id="status" role="status" aria-live="polite"></div>
+      <dialog id="modal" aria-labelledby="modal-title"></dialog>
+      <dialog id="expanded" aria-label="Mapa"></dialog>
+      <section id="paper"></section>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

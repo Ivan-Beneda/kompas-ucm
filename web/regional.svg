@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 180" fill="none" stroke="#3d3935" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round">
+  <circle cx="444" cy="58" r="44" stroke="none" fill="#ebd24b"/>
+  <g stroke-width="2">
+    <path d="M37 145V91l27-19 27 19v54m14 0V55h26v90M101 55l17-32 17 32Zm17-34V8m-6 7h12" fill="#fffdf3"/>
+    <path d="m22 92 42-31 34 31zm74-7h42v6H96z" fill="#ebd24b"/>
+    <circle cx="118" cy="70" r="8" fill="#fff"/>
+    <path d="M118 65v5l4 2m-11 24h3m8 0h3m-14 8h3m8 0h3"/>
+    <path d="M302 146V82l17-25h76l18 25v64z" fill="#fff"/>
+    <path d="M298 83h119l-22-27h-76z" fill="#e49068"/>
+    <path d="M317 91h82m-82 10h82m-82 10h82" stroke-dasharray="6 7" stroke-width="5"/>
+    <path d="M494 145V98l24-17 27 17v47z" fill="#fff"/>
+    <path d="m485 99 33-27 35 27z" fill="#ebd24b"/>
+    <path d="M510 110h4m12 0h4m-20 11h4m12 0h4" stroke-width="5"/>
+    <path d="M29 70h10m219 0h24m-91-22h-16a9 9 0 0 1 11-9 12 12 0 0 1 22 4h13m67 5h24m161-15h25m-13-6h23"/>
+  </g>
+  <g fill="#72c593">
+    <path d="M157 129c-23-4-10-63 2-63s26 61-2 63ZM459 121c-11-8-4-49 5-49 11 0 23 48-5 49Z"/>
+    <circle cx="490" cy="113" r="22"/>
+    <circle cx="32" cy="115" r="19"/>
+  </g>
+  <path d="M157 143v-37m306 39v-46m27 46v-33m0 13 10-10M32 145v-30m0 11-8-8M11 146h558M44 155h108m255 3h83m-309 2h152m25 0h9"/>
+  <g transform="translate(165 0)">
+    <path fill="#fffdf3" d="M18 132V79q0-12 13-12h185q13 0 16 15l7 30v21H18Z"/>
+    <path fill="#3d3935" d="M28 79h42v23H28Zm50 0h42v23H78Zm49 0h42v23h-42Zm71 0h27l6 23h-33Z"/>
+    <path fill="#ebd24b" d="M18 110h222v23H18Z"/>
+    <path fill="#fffdf3" d="M177 79h15v54h-15Z"/>
+    <path fill="#72c593" d="M81 67V58h64v9Z"/>
+    <path stroke="#fffdf3" d="m44 83-6 12m14-12-6 12m62-12-6 12m47-12-6 12m72-12-6 12"/>
+    <path d="M17 126h22m170-7h23m-59 8h23m-106-4h39m-20-4v8"/>
+    <circle cx="56" cy="133" r="13" fill="#3d3935"/>
+    <circle cx="56" cy="133" r="5" fill="#fff"/>
+    <circle cx="154" cy="133" r="13" fill="#3d3935"/>
+    <circle cx="154" cy="133" r="5" fill="#fff"/>
+  </g>
+</svg>

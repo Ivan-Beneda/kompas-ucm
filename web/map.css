@@ -1,0 +1,418 @@
+/* Trnava, projected in metres by tools/campus.py */
+#map,
+.surface,
+.geometry,
+.cartography,
+.pin-layer,
+.map-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#map {
+  --halo: #fffefa;
+  overflow: hidden;
+  isolation: isolate;
+  background: #f0eee6;
+  user-select: none;
+  color: var(--ink);
+  text-align: left;
+}
+.surface {
+  cursor: grab;
+  touch-action: none;
+  overflow: hidden;
+}
+.surface:focus-visible {
+  outline-offset: -4px;
+}
+.surface.dragging {
+  cursor: grabbing;
+}
+.geometry,
+.map-lines,
+.cartography,
+.pin-layer {
+  pointer-events: none;
+}
+.geometry > path,
+.map-lines path {
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+.geometry .geo-green {
+  fill: #c9e2c3;
+}
+.geometry .geo-trees {
+  fill: url(#trees);
+}
+.geometry .geo-buildings {
+  fill: #dfdcd2;
+}
+.geometry .geo-water {
+  fill: #a4d5e0;
+}
+.geometry .geo-waterway {
+  stroke: #8fc7d6;
+  stroke-width: calc(3.2px * var(--weight));
+}
+.geometry .geo-rail {
+  stroke: #bfbeb8;
+  stroke-width: calc(1.7px * var(--weight));
+}
+.geometry .geo-track {
+  stroke: #faf8f3;
+  stroke-width: var(--weight);
+  stroke-dasharray: 4 5;
+}
+.geometry .geo-service {
+  stroke: #faf9f5;
+  stroke-width: calc(2.5px * var(--weight));
+}
+.geometry .geo-street {
+  stroke: #fff;
+  stroke-width: calc(5.2px * var(--weight));
+}
+.geometry .geo-edge {
+  stroke: #d7d2c3;
+  stroke-width: calc(9.8px * var(--weight));
+}
+.geometry .geo-main {
+  stroke: #fffdf6;
+  stroke-width: calc(8px * var(--weight));
+}
+.geometry .geo-pedestrian {
+  stroke: #fff;
+  stroke-width: calc(4.5px * var(--weight));
+}
+.geometry .geo-square {
+  fill: #fff;
+}
+.geometry .geo-trail {
+  stroke: #fff;
+  stroke-width: calc(1.2px * var(--weight));
+}
+.geometry .geo-campuses {
+  fill: #e4c03a;
+  stroke: #877128;
+  stroke-width: 1.1;
+}
+.geometry .trip-halo {
+  stroke: #fff;
+  stroke-width: 13;
+}
+.geometry .trip-rim {
+  stroke: #34322d;
+  stroke-width: 10;
+}
+.geometry .trip-line {
+  stroke: #f5da48;
+  stroke-width: 5.2;
+}
+.chevrons path {
+  stroke: #34322d;
+  stroke-width: 2.7;
+}
+.leaders {
+  stroke: #3d3935;
+  stroke-width: 1.7;
+  fill: #fff;
+}
+.leaders circle {
+  stroke-width: 2.8;
+}
+.art-stems {
+  stroke: #726d60;
+  stroke-width: 1.25;
+  fill: #fff;
+}
+.art-stems path {
+  stroke-dasharray: 2 3;
+}
+.city-art,
+.road-name,
+.pin:not(.end) span,
+.map-scale span,
+.north span {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 4px var(--halo);
+  text-shadow: 0 0 3px var(--halo);
+}
+.city-art,
+.road-name {
+  position: absolute;
+  white-space: nowrap;
+  line-height: 1;
+  text-align: center;
+  font-size: 11px;
+}
+.city-art {
+  font-weight: 720;
+  letter-spacing: -0.025em;
+}
+.city-art svg {
+  display: block;
+  margin: 0 auto 2px;
+  filter: drop-shadow(0 1px 0 white) drop-shadow(0 0 2px white);
+}
+.road-name {
+  font-size: 11.5px;
+  font-weight: 560;
+  color: #665f55;
+  letter-spacing: 0.01em;
+}
+.road-name.high {
+  color: #60594d;
+  font-weight: 650;
+  font-size: 12px;
+}
+.road-name.park {
+  color: #41694d;
+  font-weight: 670;
+}
+.road-name.river {
+  color: #386877;
+}
+.pin {
+  position: absolute;
+  padding: 0;
+  min-height: 36px;
+  background: none;
+  display: flex;
+  white-space: nowrap;
+  align-items: center;
+  gap: 5px;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  font-size: 14px;
+  font-weight: 770;
+  letter-spacing: -0.01em;
+  color: #282724;
+  border-radius: 2px;
+  transition:
+    background-color 0.15s,
+    box-shadow 0.15s;
+}
+.pin::after {
+  content: '';
+  position: absolute;
+  inset: -3px 0;
+}
+.pin.before {
+  flex-direction: row-reverse;
+}
+.pin b {
+  display: grid;
+  place-items: center;
+  border: 2px solid white;
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px #39362738;
+  background: var(--ink);
+  color: white;
+}
+.pin.bus b {
+  border: 2px solid #fff;
+  background: #39687b;
+}
+.pin[data-place='smartlab'] b,
+.pin[data-place='hajdoczyho'] b {
+  background: var(--green);
+  color: #193e2c;
+}
+.pin[data-place='skladova'] b {
+  background: var(--magenta);
+}
+.pin:not(.end):is(:hover, :focus-visible) b {
+  box-shadow: 0 0 0 3px var(--ink);
+}
+.pin.end {
+  min-height: 37px;
+  padding: 2px;
+  gap: 0;
+  color: #fff;
+  background: var(--ink);
+  box-shadow:
+    0 1px 4px #38352835,
+    0 0 0 2px #fff;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.25;
+}
+.pin.end b {
+  background: #fff;
+  color: var(--ink);
+  border-radius: 1px;
+  width: 32px;
+  height: 32px;
+  box-shadow: none;
+  font-family: var(--display);
+  border: none;
+  font-size: 20px;
+}
+.pin.end.arrive {
+  background: var(--yellow);
+  color: var(--ink);
+}
+.pin.end.arrive b {
+  background: var(--ink);
+  color: var(--yellow);
+}
+.pin.end span {
+  padding: 0 11px;
+}
+.surface.compact .pin {
+  font-size: 12px;
+}
+.pin.end:is(:hover, :focus-visible) {
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 0 5px var(--ink);
+}
+.map-tool {
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fff;
+  font-size: 13px;
+  min-width: 42px;
+  height: 42px;
+  gap: 9px;
+  font-weight: 660;
+}
+.map-tool[aria-pressed='true'],
+.map-tool:enabled:hover {
+  background-color: var(--yellow);
+}
+.map-corner,
+.map-controls,
+.map-scale,
+.north,
+.attribution {
+  position: absolute;
+}
+.map-corner {
+  top: 21px;
+  left: 22px;
+}
+.map-corner button {
+  padding: 0 15px;
+}
+.north {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  font-size: 14px;
+  font-family: var(--display);
+  top: 23px;
+  right: 29px;
+}
+.map-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 9px;
+  right: 20px;
+  bottom: 36px;
+}
+.map-controls div {
+  display: grid;
+}
+.map-controls div button + button {
+  border-top: 1px solid var(--rule);
+}
+.map-controls div,
+.map-controls > button,
+.map-corner button {
+  box-shadow:
+    0 1px 5px #36312723,
+    0 0 0 1px #3431271a;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.map-controls div button:focus-visible {
+  outline-offset: -4px;
+}
+.map-scale {
+  left: 24px;
+  bottom: 28px;
+  display: grid;
+  justify-items: start;
+  gap: 3px;
+}
+.map-scale span {
+  font-size: 11px;
+  font-weight: 700;
+}
+.map-scale i {
+  height: 7px;
+  border-block-end: 2px solid currentColor;
+  border-inline: 2px solid currentColor;
+}
+.attribution {
+  padding: 4px 8px;
+  bottom: 0;
+  right: 0;
+  color: #48443c;
+  text-decoration: none;
+  font-weight: 560;
+  font-size: 10.5px;
+  background: #ffffffeb;
+}
+.attribution:hover {
+  text-decoration: underline;
+}
+.attribution:focus-visible {
+  outline-offset: -3px;
+}
+@media (max-width: 780px), (pointer: coarse) {
+  #plot .surface {
+    touch-action: pan-y;
+  }
+  .map-corner {
+    top: 12px;
+    left: 12px;
+  }
+  .map-corner button {
+    padding: 0 10px;
+    height: 38px;
+    gap: 7px;
+  }
+  .map-controls {
+    right: 10px;
+    bottom: 29px;
+    gap: 7px;
+  }
+  .map-controls .map-tool {
+    height: 39px;
+    min-width: 39px;
+  }
+  .north {
+    top: 12px;
+    right: 19px;
+  }
+  .map-scale {
+    left: 14px;
+    bottom: 26px;
+  }
+  .geometry .trip-halo {
+    stroke-width: 11;
+  }
+  .geometry .trip-rim {
+    stroke-width: 8;
+  }
+  .geometry .trip-line {
+    stroke-width: 4;
+  }
+  .pin {
+    font-size: 12px;
+  }
+  .pin.end {
+    font-size: 12px;
+  }
+}

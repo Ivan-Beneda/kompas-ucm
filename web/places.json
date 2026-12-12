@@ -1,0 +1,620 @@
+{
+  "version": "2026-12-12",
+  "sources": {
+    "fpv": {
+      "url": "https://fpv.ucm.sk/files/sk/student/manual_pre_prvakov_fpv_ucm_2026_2027_final.pdf#page=9",
+      "label": [
+        "Manuál FPV 2026/27 · s. 9",
+        "FPV handbook 2026/27 · p. 9"
+      ]
+    },
+    "bus": {
+      "url": "https://fpv.ucm.sk/files/sk/student/manual_pre_prvakov_fpv_ucm_2026_2027_final.pdf#page=10",
+      "label": [
+        "Doprava podľa FPV · s. 10",
+        "FPV transport guide · p. 10"
+      ]
+    },
+    "lab": {
+      "url": "https://fpv.ucm.sk/files/sk/student/manual_pre_prvakov_fpv_ucm_2026_2027_final.pdf#page=22",
+      "label": [
+        "SmartLab · s. 22",
+        "SmartLab · p. 22"
+      ]
+    },
+    "legend": {
+      "url": "https://fpv.ucm.sk/files/sk/oznamy/legenda_k_rozvrhom.pdf#page=1",
+      "label": [
+        "Legenda rozvrhov FPV · s. 1",
+        "FPV room key · p. 1"
+      ]
+    },
+    "legend2": {
+      "url": "https://fpv.ucm.sk/files/sk/oznamy/legenda_k_rozvrhom.pdf#page=2",
+      "label": [
+        "Príklady z rozvrhu FPV · s. 2",
+        "FPV timetable examples · p. 2"
+      ]
+    },
+    "renovation": {
+      "url": "https://www.ucm.sk/sk/vsetky-novinky/prorektor-brnik-verim-rezime-rekonstrukcie-budeme-fungovat-posledny-akademicky-rok.html",
+      "label": [
+        "UCM o rekonštrukcii",
+        "UCM renovation update"
+      ]
+    },
+    "welcome": {
+      "url": "https://www.ucm.sk/images/sk/prvy-rok-ucm/2025_welcome-day-handbook-ucm.pdf#page=12",
+      "label": [
+        "Sprievodca UCM 2025 · s. 12",
+        "UCM welcome guide 2025 · p. 12"
+      ]
+    },
+    "fmk": {
+      "url": "https://fmk.ucm.sk/sk/faculty/kontakt/kontakty-fmk.html",
+      "label": [
+        "Kontakty FMK",
+        "FMK locations"
+      ]
+    },
+    "rooms": {
+      "url": "https://fmk.ucm.sk/sk/studuj-fmk/bakalarske-magisterske-studium/prvy-semester/",
+      "label": [
+        "Prvý semester na FMK",
+        "First semester at FMK"
+      ]
+    },
+    "contacts": {
+      "url": "https://www.ucm.sk/sk/univerzita/kontakt/",
+      "label": [
+        "Kontakty UCM",
+        "UCM locations"
+      ]
+    },
+    "library": {
+      "url": "https://ciz.ucm.sk/sk/referaty/kniznica/",
+      "label": [
+        "Univerzitná knižnica",
+        "University library"
+      ]
+    },
+    "fzv": {
+      "url": "https://fzv.ucm.sk/sk/studuj-fzv/bakalarske-magisterske-studium/kampus-trnava-piestany/",
+      "label": [
+        "Kampus FZV",
+        "Health Sciences campus"
+      ]
+    },
+    "transport": {
+      "url": "https://www.trnava.sk/stranka/mobilita",
+      "label": [
+        "Doprava v Trnave",
+        "Trnava transport"
+      ]
+    },
+    "regional": {
+      "url": "https://arriva.sk/trnava/regionalna-doprava/cestovne-poriadky/",
+      "label": [
+        "Regionálne autobusy ARRIVA",
+        "ARRIVA regional buses"
+      ]
+    },
+    "cp": {
+      "url": "https://cp.sk/vlakbusmhd/spojenie/",
+      "label": [
+        "Vyhľadať spoj na CP.sk",
+        "Check connections on CP.sk"
+      ]
+    },
+    "osm": {
+      "url": "https://www.openstreetmap.org/copyright",
+      "label": [
+        "Údaje OpenStreetMap",
+        "OpenStreetMap data"
+      ]
+    },
+    "design": {
+      "url": "https://www.ucm.sk/files/sk/centra-podpory/oddelenie-prace-verejnostou/pre-media/design_guidelines.zip",
+      "label": [
+        "Dizajn manuál UCM · ZIP",
+        "UCM design manual · ZIP"
+      ]
+    }
+  },
+  "places": [
+    {
+      "id": "herdu",
+      "kind": "campus",
+      "city": "Trnava",
+      "name": [
+        "Hlavná budova UCM",
+        "UCM main building"
+      ],
+      "short": [
+        "Nám. J. Herdu",
+        "Nám. J. Herdu"
+      ],
+      "address": "Nám. J. Herdu 577/2",
+      "about": [
+        "Rektorát, počítačové učebne FPV a dekanát FMK. Najbližšia zastávka je Špačinská.",
+        "The Rector’s Office, FPV computer rooms and FMK Dean’s Office are here. The nearest bus stop is Špačinská."
+      ],
+      "guide": [
+        "Na FMK nájdeš dekanát vľavo od schodiska a študijné oddelenie vpravo. Kino OKO hľadaj na tom istom námestí.",
+        "For FMK, the Dean’s Office is to the left of the stairs and the study office to the right. Kino OKO is on the same square."
+      ],
+      "aliases": "rektorát rector office dekanát FMK FPV UCM informatika ÚPTI počítačová učebňa computer IT hlavná budova Jozefa Herdu 2 Kino Oko študijné oddelenie filozofická fakulta FF",
+      "sources": [
+        "contacts",
+        "fpv",
+        "bus",
+        "rooms"
+      ],
+      "map": "xqGHtzaceaV2vYtW8",
+      "stop": "spacinska"
+    },
+    {
+      "id": "vjame",
+      "kind": "campus",
+      "city": "Trnava",
+      "name": [
+        "Učebne a knižnica UCM",
+        "Classrooms and UCM library"
+      ],
+      "short": [
+        "V Jame",
+        "V Jame"
+      ],
+      "address": "V Jame 3",
+      "about": [
+        "Hlavná knižnica UCM dočasne sídli na 1. poschodí pri jedálni. Knižnica FMK je na prízemí.",
+        "The main UCM library is temporarily on the first floor by the canteen. The FMK library is on the ground floor."
+      ],
+      "guide": [
+        "V tejto budove sú aj učebne JC. FPV tu plánuje výučbu najmä v zimnom semestri 2026/27. Z MHD vystúp na zastávke Poliklinika.",
+        "Look here for JC rooms. FPV expects to use the building mainly in the winter term of 2026/27. Get off at Poliklinika if travelling by bus."
+      ],
+      "aliases": "jama knižnica študovňa univerzitná library UCM jedáleň canteen FMK FPV FZV JC J",
+      "sources": [
+        "library",
+        "rooms",
+        "fpv",
+        "bus",
+        "contacts"
+      ],
+      "map": "orMkkF3gCiBFmtYA6",
+      "stop": "poliklinika"
+    },
+    {
+      "id": "smartlab",
+      "kind": "campus",
+      "city": "Trnava",
+      "name": [
+        "SmartLab UCM & Trnava",
+        "SmartLab UCM & Trnava"
+      ],
+      "short": [
+        "SmartLab",
+        "SmartLab"
+      ],
+      "address": "Hlavná 5",
+      "about": [
+        "Z Hlavnej vojdi do pasáže. Na konci chodby sú posledné dvere vpravo. Učebňa je na 1. poschodí.",
+        "Enter the passage from Hlavná. Take the last door on the right at the end of the corridor. The classroom is on the first floor."
+      ],
+      "guide": [
+        "Ak je zatvorené, použi zvonček SmartLab. Kancelárie sú o poschodie vyššie. Pred návštevou si over program.",
+        "If the door is shut, ring the SmartLab bell. Offices are one floor above the classroom. Check the programme before visiting."
+      ],
+      "aliases": "Smart Lab smartlab FPV učebňa technológie projekt startup centrum Trojičné námestie trinity square",
+      "sources": [
+        "lab",
+        "fpv",
+        "bus"
+      ],
+      "map": "YoVyCiwt4NoNYbQA6"
+    },
+    {
+      "id": "hajdoczyho",
+      "kind": "campus",
+      "city": "Trnava",
+      "name": [
+        "Učebne na Hajdóczyho",
+        "Hajdóczyho classrooms"
+      ],
+      "short": [
+        "Hajdóczyho",
+        "Hajdóczyho"
+      ],
+      "address": "Hajdóczyho 1",
+      "about": [
+        "Učebne a laboratóriá FPV v susedstve hlavnej budovy. V rozvrhu ich spoznáš napríklad podľa PMH a SMH.",
+        "FPV classrooms and labs next to the main building. Timetable codes here include PMH and SMH."
+      ],
+      "guide": [
+        "Počas obnovy hľadaj hlavnú knižnicu na adrese V Jame 3. Pri rozpore s legendou sa riaď aktuálnym rozvrhom.",
+        "During the renovation, the main library is at V Jame 3. Check your current timetable if it differs from the room key."
+      ],
+      "warning": [
+        "Plnú prevádzku UCM plánuje od letného semestra 2026/27. Pred cestou si over miesto výučby.",
+        "UCM plans full use from the summer term of 2026/27. Confirm your class location before travelling."
+      ],
+      "aliases": "FPV hajdocziho jána H laboratóriá lab Barracuda rekonštrukcia renovation",
+      "sources": [
+        "fpv",
+        "renovation",
+        "legend",
+        "library"
+      ],
+      "map": "REFKci9qZBVVUZP86"
+    },
+    {
+      "id": "bucianska",
+      "kind": "campus",
+      "city": "Trnava",
+      "name": [
+        "Fakulta sociálnych vied",
+        "Faculty of Social Sciences"
+      ],
+      "short": [
+        "Bučianska",
+        "Bučianska"
+      ],
+      "address": "Bučianska 4/A",
+      "about": [
+        "Tu sídli Fakulta sociálnych vied. V tej istej budove nájdeš aj Aulu Jozefa Matúša.",
+        "The Faculty of Social Sciences shares this building with the Jozef Matúš auditorium."
+      ],
+      "guide": [
+        "Ak máš v rozvrhu alebo pozvánke uvedenú aulu, porovnaj jej celý názov. V Jame 3 je iná budova.",
+        "Check the full name of the auditorium on your timetable or invitation. V Jame 3 is a different building."
+      ],
+      "aliases": "FSV sociálne vedy aula Jozefa Matúša Matusova auditorium 4A",
+      "sources": [
+        "contacts",
+        "rooms",
+        "welcome"
+      ]
+    },
+    {
+      "id": "skladova",
+      "kind": "campus",
+      "city": "Trnava",
+      "name": [
+        "Kreatívne centrum FMK",
+        "FMK Creative Centre"
+      ],
+      "short": [
+        "Skladová",
+        "Skladová"
+      ],
+      "address": "Skladová 691",
+      "about": [
+        "E-športová miestnosť a počítačové učebne sú na prízemí. DT Laby aj fotoateliéry nájdeš na 2. poschodí.",
+        "The esports room and computer rooms are on the ground floor. The DT labs and photo studios are on the second floor."
+      ],
+      "guide": [
+        "Malé kino je v suteréne. Nezamieňaj si ho s Kinom OKO na Námestí J. Herdu. FMK používa aj označenie Skladová ulica.",
+        "The small cinema is in the basement. Kino OKO is on Námestie J. Herdu. FMK also refers to this location simply as Skladová street."
+      ],
+      "aliases": "FMK Skladova 3 creative centre kreatívne centrum kreatívka KCS kino malé aetter ateliér štúdio ešport esport e šport games digitálne hry DT laby rádio",
+      "sources": [
+        "fmk",
+        "rooms"
+      ]
+    },
+    {
+      "id": "spacince",
+      "kind": "regional",
+      "city": "Špačince",
+      "name": [
+        "Laboratóriá a dekanát FPV",
+        "FPV labs and Dean’s Office"
+      ],
+      "short": [
+        "Špačince",
+        "Špačince"
+      ],
+      "address": "Hlavná 418",
+      "about": [
+        "Sem patrí aj kód SMŠ. V cestovnom poriadku regionálnych autobusov hľadaj zastávku Špačince, ZŠ.",
+        "SMŠ codes belong here. In the regional bus timetable, look for the stop Špačince, ZŠ."
+      ],
+      "guide": [
+        "V obci sú laboratóriá biológie, biotechnológií, chémie a environmentálnych vied. Špačinská je názov inej zastávky priamo v Trnave.",
+        "Biology, biotechnology, chemistry and environmental science labs are in this village. Špačinská is a different stop in Trnava."
+      ],
+      "aliases": "FPV dekanát prírodných vied Hlavná laboratóriá lab mikrobio biológia chémia biotechnológie ZŠ biology chemistry",
+      "sources": [
+        "fpv",
+        "bus",
+        "legend",
+        "regional"
+      ],
+      "map": "MbnmcgCTCRZYth5b8"
+    },
+    {
+      "id": "piestany",
+      "kind": "regional",
+      "city": "Piešťany",
+      "name": [
+        "Fakulta zdravotníckych vied",
+        "Faculty of Health Sciences"
+      ],
+      "short": [
+        "Piešťany",
+        "Piešťany"
+      ],
+      "address": "Rázusova 14",
+      "about": [
+        "Na Rázusovej je kontaktná adresa FZV a fakultná knižnica. Výučba môže prebiehať aj v Trnave.",
+        "Rázusova is the FZV contact address and home to its library. Some classes may take place in Trnava."
+      ],
+      "guide": [
+        "UCM pripravuje nový kampus v Piešťanoch. Pred cestou skontroluj presnú adresu v rozvrhu a naplánuj si aj posledný úsek od stanice.",
+        "UCM is preparing a new campus in Piešťany. Check the address on your timetable and plan the last leg from the station."
+      ],
+      "aliases": "FZV zdravotníctvo fyzioterapia health sciences nursing library knižnica",
+      "sources": [
+        "contacts",
+        "fzv",
+        "library",
+        "renovation"
+      ]
+    },
+    {
+      "id": "station",
+      "kind": "train",
+      "city": "Trnava",
+      "name": [
+        "Železničná stanica",
+        "Railway station"
+      ],
+      "short": [
+        "Železničná stanica",
+        "Railway station"
+      ],
+      "address": "Kollárova 36",
+      "about": [
+        "Trasa sa začína alebo končí pred staničnou budovou na strane Kollárovej. Čas z nástupišťa si pripočítaj.",
+        "The walking route starts or ends outside the station on the Kollárova side. Allow extra time to reach the platforms."
+      ],
+      "guide": [
+        "Na cestu k hlavnej budove hľadaj v MHD zastávku Špačinská. Pre V Jame 3 je vhodná Poliklinika. Odchody si over v cestovnom poriadku.",
+        "For the main building, look for Špačinská on the city bus network. Use Poliklinika for V Jame 3. Check departures in the timetable."
+      ],
+      "aliases": "vlak stanica stanice železničná railway train Trnava ZSSK ŽSR",
+      "sources": [
+        "bus",
+        "transport",
+        "cp"
+      ],
+      "osm": "way/164778402"
+    },
+    {
+      "id": "spacinska",
+      "kind": "bus",
+      "city": "Trnava",
+      "name": [
+        "Zastávka Špačinská",
+        "Špačinská bus stop"
+      ],
+      "short": [
+        "Špačinská",
+        "Špačinská"
+      ],
+      "address": "Špačinská cesta",
+      "about": [
+        "Zastávka MHD pri hlavnej budove UCM. Ak ideš do Špačiniec, v regionálnom spoji hľadaj Špačince, ZŠ.",
+        "City bus stop near the UCM main building. For the village of Špačince, look for Špačince, ZŠ on regional services."
+      ],
+      "guide": [
+        "Bod označuje jednu stranu zastávky. Pred nástupom si na označníku over smer a cieľ linky.",
+        "The map shows one side of the stop. Check the direction and destination on the sign before boarding."
+      ],
+      "aliases": "MHD zastávka bus autobus stop Špačinská cesta",
+      "sources": [
+        "bus",
+        "transport",
+        "cp"
+      ],
+      "osm": "node/1542194008"
+    },
+    {
+      "id": "poliklinika",
+      "kind": "bus",
+      "city": "Trnava",
+      "name": [
+        "Zastávka Poliklinika",
+        "Poliklinika bus stop"
+      ],
+      "short": [
+        "Poliklinika",
+        "Poliklinika"
+      ],
+      "address": "Vladimíra Clementisa",
+      "about": [
+        "Od tejto zastávky MHD sa dá pokračovať pešo k učebniam a knižnici V Jame 3.",
+        "From this city bus stop you can walk to the classrooms and library at V Jame 3."
+      ],
+      "guide": [
+        "Bod označuje jednu stranu zastávky. Pred nástupom si na označníku over smer a cieľ linky.",
+        "The map shows one side of the stop. Check the direction and destination on the sign before boarding."
+      ],
+      "aliases": "MHD zastávka bus autobus stop poliklinika",
+      "sources": [
+        "bus",
+        "transport",
+        "cp"
+      ],
+      "osm": "node/2975371452"
+    }
+  ],
+  "rooms": [
+    {
+      "code": "SMS35",
+      "place": "herdu",
+      "kind": "seminar",
+      "level": 3,
+      "door": "S 3.5",
+      "source": "legend"
+    },
+    {
+      "code": "UCPC605",
+      "place": "herdu",
+      "kind": "computer",
+      "level": 6,
+      "door": "605",
+      "source": "legend"
+    },
+    {
+      "code": "UCPC611",
+      "place": "herdu",
+      "kind": "computer",
+      "level": 6,
+      "door": "611",
+      "source": "legend2"
+    },
+    {
+      "code": "PMH233",
+      "place": "hajdoczyho",
+      "kind": "lecture",
+      "level": 2,
+      "door": "H2.33",
+      "source": "legend"
+    },
+    {
+      "code": "PMH01",
+      "place": "hajdoczyho",
+      "kind": "lecture",
+      "level": 0,
+      "door": "H0.1",
+      "source": "legend"
+    },
+    {
+      "code": "ZMH331",
+      "place": "hajdoczyho",
+      "kind": "meeting",
+      "level": 3,
+      "source": "legend",
+      "alias": "H311",
+      "warning": [
+        "Pri kóde ZMH331 legenda uvádza H311. Číslo dverí nie je jednoznačné. Over si ho na fakulte.",
+        "The key lists H311 alongside ZMH331. The door number is unclear. Confirm it with your faculty."
+      ]
+    },
+    {
+      "code": "ZMHCH",
+      "place": "hajdoczyho",
+      "kind": "meeting",
+      "level": 2,
+      "source": "legend"
+    },
+    {
+      "code": "LABH326",
+      "place": "hajdoczyho",
+      "kind": "lab",
+      "level": 3,
+      "door": "EDU Barracuda",
+      "source": "legend"
+    },
+    {
+      "code": "SMH16",
+      "place": "hajdoczyho",
+      "kind": "seminar",
+      "level": 1,
+      "door": "H1.6",
+      "source": "legend"
+    },
+    {
+      "code": "SMH329",
+      "place": "hajdoczyho",
+      "kind": "seminar",
+      "level": 3,
+      "door": "H329",
+      "source": "legend"
+    },
+    {
+      "code": "UCPCH328",
+      "place": "hajdoczyho",
+      "kind": "computer",
+      "level": 3,
+      "source": "legend"
+    },
+    {
+      "code": "PMŠ11",
+      "place": "spacince",
+      "kind": "lecture",
+      "source": "legend"
+    },
+    {
+      "code": "SMŠ21",
+      "place": "spacince",
+      "kind": "seminar",
+      "door": "Š2.1",
+      "source": "legend"
+    },
+    {
+      "code": "ZMŠ",
+      "place": "spacince",
+      "kind": "meeting",
+      "source": "legend"
+    },
+    {
+      "code": "UCPCŠPC1",
+      "place": "spacince",
+      "kind": "computer",
+      "door": "PC1",
+      "source": "legend"
+    },
+    {
+      "code": "LABMIKBIO",
+      "place": "spacince",
+      "kind": "microbio",
+      "source": "legend"
+    },
+    {
+      "code": "OKO",
+      "place": "herdu",
+      "kind": "cinema",
+      "door": "Kino OKO",
+      "source": "legend2",
+      "also": "rooms",
+      "warning": [
+        "Kino OKO je samostatný objekt na námestí. Trasa vedie k hlavnej budove UCM, presný vchod kina neoznačuje.",
+        "Kino OKO is a separate venue on the square. The route ends at the UCM main building. Check the cinema entrance separately."
+      ]
+    },
+    {
+      "code": "JC11",
+      "place": "vjame",
+      "kind": "classroom",
+      "door": "JC 11",
+      "source": "rooms"
+    },
+    {
+      "code": "S102",
+      "place": "skladova",
+      "kind": "computer",
+      "level": 0,
+      "door": "S 102",
+      "source": "rooms"
+    },
+    {
+      "code": "S104",
+      "place": "skladova",
+      "kind": "computer",
+      "level": 0,
+      "door": "S 104",
+      "source": "rooms"
+    },
+    {
+      "code": "S106",
+      "place": "skladova",
+      "kind": "computer",
+      "level": 0,
+      "door": "S 106",
+      "source": "rooms"
+    }
+  ]
+}
