@@ -1396,6 +1396,35 @@ button.leg:hover {
   size: A4 portrait;
   margin: 14mm;
 }
+@media (max-width: 332px) {
+  #mast {
+    padding-inline: 9px;
+  }
+  #mast .identity {
+    gap: 5px;
+  }
+  #mast .identity img {
+    width: 25px;
+    height: 25px;
+  }
+  #mast .identity strong {
+    font-size: 19px;
+  }
+  #mast nav {
+    gap: 3px;
+  }
+  #mast button {
+    min-width: 30px;
+  }
+  #mast .language a {
+    width: 27px;
+  }
+}
+@media (max-width: 296px) {
+  #mast .identity img {
+    display: none;
+  }
+}
 @media print {
   html,
   body {
