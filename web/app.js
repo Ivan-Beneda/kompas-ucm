@@ -34,6 +34,20 @@ async function resource(path, timeout = 12000) {
   return response.json();
 }
 
+// The lock serialises writers, but rendering processes may cache Web
+// Storage separately. Allow time for other tabs to receive the change
+// before the next writer re-reads it. Update this UI without that wait.
+// This reduces races. Web Storage is not a transactional database.
+function editLocal(storage, write) {
+  if (!navigator.locks?.request) return write();
+  return new Promise((resolve, reject) => {
+    navigator.locks.request(storage, async () => {
+      resolve(write());
+      await new Promise((release) => setTimeout(release, 100));
+    }).catch(reject);
+  });
+}
+
 async function start() {
   const [index, data] = await Promise.all([
     resource('./api/kompas', 3800)
@@ -412,7 +426,7 @@ async function start() {
       };
       let conflict;
       try {
-        conflict = navigator.locks?.request ? await navigator.locks.request(storage, write) : write();
+        conflict = await editLocal(storage, write);
       } catch {
         // A sandbox may block both storage and locks. Keep the in-tab copy.
         saved = false;
@@ -432,6 +446,7 @@ async function start() {
     } finally {
       saving = false;
       delete document.body.dataset.saving;
+      syncPlan();
     }
   }
 

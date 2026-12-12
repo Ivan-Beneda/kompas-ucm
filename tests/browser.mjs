@@ -260,6 +260,18 @@ test('Two tabs share new stops without replacing pending edits or a newer itiner
     if (await page.evaluate(() => Boolean(navigator.locks?.request))) {
       await q('#another').selectOption('hajdoczyho');
       await other.locator('#another').selectOption('bucianska');
+      // A converged screen alone can hide a lost update. Count real writes.
+      const tabs = [page, other];
+      for (const tab of tabs) {
+        await tab.evaluate(() => {
+          window.commitCount = 0;
+          const original = Storage.prototype.setItem;
+          Storage.prototype.setItem = function (key, value) {
+            if (key === 'kompas-ucm.stops/1') window.commitCount++;
+            return original.call(this, key, value);
+          };
+        });
+      }
       await page.evaluate(() => new Promise((ok) => {
         navigator.locks.request('kompas-ucm.stops/1', () => new Promise((release) => {
           window.releaseTestLock = release;
@@ -273,8 +285,9 @@ test('Two tabs share new stops without replacing pending edits or a newer itiner
       } finally {
         await page.evaluate(() => window.releaseTestLock());
       }
-      await waitForTotal(page, 6);
-      await waitForTotal(other, 6);
+      await Promise.all(tabs.map((tab) => waitForTotal(tab, 6)));
+      const counts = await Promise.all(tabs.map((tab) => tab.evaluate(() => window.commitCount)));
+      assert.deepEqual(counts.sort(), [0, 1], 'Only one tab can commit the shared draft');
       const winner = (await read()).at(-1);
       assert.ok(['hajdoczyho', 'bucianska'].includes(winner));
       const retry = winner === 'hajdoczyho' ? other : page;
