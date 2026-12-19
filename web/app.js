@@ -1,5 +1,5 @@
 import { catalogue, editPlan, readLink, shareLink, validPlan } from './catalogue.js';
-import { walkingMap, minutes, paces } from './walking.js';
+import { walkingMap, minutes, paces, cues, buffers, pointAlong } from './walking.js';
 import { escape as esc, icon } from './glyphs.js';
 import {
   $,
@@ -16,7 +16,7 @@ import {
 import { panels } from './panels.js';
 import { mountMap } from './map.js';
 import { lookup } from './search.js';
-import { schedule, printPage } from './planner.js';
+import { schedule, printPage, deadlineText } from './planner.js';
 
 const lang = Number(new URL(location.href).searchParams.get('lang') === 'en');
 const language = lang ? 'en' : 'sk';
@@ -75,7 +75,11 @@ async function start() {
     to,
     kind: [from, to].some((id) => get(id).kind === 'regional') ? 'regional' : 'unavailable',
   });
-  const settings = { route: data ? walkingMap(data) : fallback, pace: 4.8, avoidSteps: false };
+  let cueIndex = null;
+  const settings = {
+    route: data ? walkingMap(data) : fallback, pace: 4.8, avoidSteps: false,
+    arrival: { time: '08:00', reserve: 5, changed: false, open: false },
+  };
   const current = () => settings.route(view.from, view.to, settings.avoidSteps);
   const open = (title, body, type) => dialog(title, body, closeLabel, type);
   const close = () => {
@@ -139,6 +143,7 @@ async function start() {
         index,
         lang,
         onPin(id) {
+          cueIndex = null;
           if ($('expanded').open) $('expanded').close();
           if (id === view.to || id === view.from) return details(id);
           select({ place: get(id) });
@@ -198,6 +203,91 @@ async function start() {
       tool('swap', t('Vymeniť štart a cieľ', 'Swap start and destination'), 'swap');
   }
 
+  function arrivalPlanner(route) {
+    const arrival = settings.arrival;
+    return '<details class="arrival"' + (arrival.open ? ' open' : '') + '>' +
+      '<summary><span id="leave-note" aria-live="polite">' +
+      deadlineText(ui, settings, route) + '</span>' + icon('down', 16) + '</summary>' +
+      '<div class="arrival-fields"><label>' + t('Prísť do', 'Arrive by') +
+      '<input type="time" id="arrival-time" step="60" autocomplete="off" value="' +
+      esc(arrival.time) + '"></label><label>' + t('Rezerva', 'Buffer') +
+      '<select id="arrival-reserve">' +
+      buffers.map(n => '<option value="' + n + '"' +
+        (n === arrival.reserve ? ' selected' : '') + '>' + n + ' min</option>').join('') +
+      '</select></label></div><p>' + t(
+        'Počítaj aj s cestou po budove. Čas a rezerva ostanú iba v tomto okne.',
+        'Allow time to find the room. Times and buffers stay in this tab.'
+      ) + '</p></details>';
+  }
+
+  function showWalk() {
+    const route = current();
+    if (route.kind !== 'walk') return;
+    const comparison = settings.route(view.from, view.to, !settings.avoidSteps);
+    let alternative = '';
+    if (comparison.kind === 'walk' && comparison.steps !== route.steps) {
+      alternative = '<p class="alternative">' + (settings.avoidSteps
+        ? t('Po schodoch', 'Including steps') : t('Bez označených schodov', 'Without mapped steps')) +
+        ' · ' + minutes(comparison.distance, settings.pace) + ' min · ' +
+        distance(comparison.distance) + '</p>';
+    }
+    open(t('Pešia trasa', 'Walking route'),
+      deadlineText(ui, settings, route, true) +
+      ui.walkPanel(route, settings.pace, data.landmarks, true) + alternative +
+      '<div class="actions">' +
+      action('print', printLabel, 'print', 'secondary') +
+      action('share', shareLabel, 'share', 'secondary') + '</div>');
+  }
+
+  function showCue(i) {
+    const route = current();
+    if (!map || route.kind !== 'walk') return;
+    const timeline = cues(route, data.landmarks);
+    const item = timeline[i];
+    if (!item) return;
+    close();
+    if (!$('expanded').open) {
+      expandMap(t('Orientačné body', 'Route landmarks'), closeLabel);
+      const bar = document.createElement('section');
+      bar.id = 'cue-bar';
+      const expanded = $('expanded');
+      expanded.prepend(bar);
+      expanded.addEventListener('close', () => {
+        const resume = cueIndex;
+        cueIndex = null;
+        bar.remove();
+        if (current() === route) map.pinpoint(null);
+        if (resume === null || current() !== route || $('modal').open) return;
+        // Put focus back on this row, including when Escape closed the map.
+        $('estimate').querySelector('[data-action="route"]').focus({ preventScroll: true });
+        showWalk();
+        const target = $('modal').querySelector('[data-action="cue"][data-i="' + resume + '"]');
+        target?.focus({ preventScroll: true });
+        target?.scrollIntoView({ block: 'center' });
+      }, { once: true });
+    }
+    const bar = $('cue-bar');
+    if (!bar) return;
+    cueIndex = i;
+    const remaining = Math.max(0, Math.round(route.distance - item.at));
+    const previous = i === 0 ? timeline.length - 1 : i - 1;
+    const next = i === timeline.length - 1 ? 0 : i + 1;
+    const move = document.activeElement?.dataset.action;
+    bar.innerHTML =
+      '<div class="cue-title" role="status"><small>' + (i + 1) + ' / ' + timeline.length +
+      ' · ' + distance(Math.round(item.at / 10) * 10) + t(' od štartu', ' from start') +
+      ' · ' + t('zostáva ', '') + minutes(remaining, settings.pace) + t(' min', ' min left') + '</small>' +
+      '<h2 tabindex="-1">' + esc(ui.cue(item)) + '</h2></div><div class="cue-actions">' +
+      (timeline.length > 1 ?
+        action('prev-cue', t('Predošlý', 'Previous'), 'next', '', { i: previous }) +
+        action('next-cue', t('Ďalší', 'Next'), 'next', '', { i: next }) : '') +
+      action('fold-map', t('Späť na trasu', 'Back to route'), 'route', 'cue-return') + '</div>';
+    map.pinpoint(pointAlong(route, item.at), i + 1);
+    const focus = ['next-cue', 'prev-cue'].includes(move)
+      ? bar.querySelector('[data-action="' + move + '"]') : bar.querySelector('h2');
+    focus?.focus({ preventScroll: true });
+  }
+
   function estimate(r) {
     const walk = r.kind === 'walk',
       remote = r.kind === 'regional';
@@ -255,6 +345,7 @@ async function start() {
           '<small class="access-note">' +
           t('Bezbariérovosť nie je overená.', 'Step-free access is unverified.') +
           '</small>';
+      body += arrivalPlanner(r);
     } else {
       body =
         '<div class="elsewhere">' +
@@ -268,6 +359,10 @@ async function start() {
         '</small></div></div>';
     }
     $('estimate').innerHTML = body;
+    const times = $('estimate').querySelector('.arrival');
+    times?.addEventListener('toggle', () => {
+      if (times.isConnected) settings.arrival.open = times.open;
+    });
   }
 
   function saveButton() {
@@ -524,6 +619,7 @@ async function start() {
 
   function paper(planForPrint) {
     toPrint = planForPrint;
+    cueIndex = null;
     close();
     if ($('expanded').open) $('expanded').close();
     $('paper').innerHTML = printPage(ui, settings, view, data, toPrint);
@@ -561,6 +657,15 @@ async function start() {
     shared = null;
     history.replaceState(null, '', location.pathname + '?lang=' + language);
   }
+
+  $('estimate').addEventListener('input', (e) => {
+    if (!['arrival-time', 'arrival-reserve'].includes(e.target.id)) return;
+    const arrival = settings.arrival;
+    arrival.time = $('arrival-time').value;
+    arrival.reserve = Number($('arrival-reserve').value);
+    arrival.changed = true;
+    $('leave-note').innerHTML = deadlineText(ui, settings, current());
+  });
 
   $('app').addEventListener('change', (e) => {
     const { id, value, checked } = e.target;
@@ -608,14 +713,12 @@ async function start() {
         announce(name(view.from) + ' → ' + name(view.to));
         break;
       case 'route':
-        open(
-          t('Pešia trasa', 'Walking route'),
-          ui.walkPanel(current(), settings.pace, data.landmarks) +
-            '<div class="actions">' +
-            action('print', printLabel, 'print', 'secondary') +
-            action('share', shareLabel, 'share', 'secondary') +
-            '</div>'
-        );
+        showWalk();
+        break;
+      case 'cue':
+      case 'next-cue':
+      case 'prev-cue':
+        showCue(n);
         break;
       case 'about':
         open(t('O Kompase UCM', 'About Kompas UCM'), ui.guide());
@@ -711,6 +814,8 @@ async function start() {
         modal.close();
     });
   window.addEventListener('hashchange', () => {
+    cueIndex = null;
+    if ($('expanded').open) $('expanded').close();
     const destination = readLink(location.hash, index);
     if (destination?.plan) {
       shared = destination.plan;

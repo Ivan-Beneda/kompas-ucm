@@ -182,13 +182,14 @@ export function panels(index, lang) {
     );
   }
 
-  function walkPanel(route, pace, marks) {
+  function cue(item) {
+    if (item.kind === 'near') return t('V blízkosti', 'Near') + ' · ' + landmarks[item.id][lang];
+    if (item.kind === 'steps') return t('Schody na trase', 'Steps on the route');
+    return item.road;
+  }
+
+  function walkPanel(route, pace, marks, interactive = false) {
     const timeline = cues(route, marks);
-    const cue = (item) => {
-      if (item.kind === 'near') return t('V blízkosti', 'Near') + ' · ' + landmarks[item.id][lang];
-      if (item.kind === 'steps') return t('Schody na trase', 'Steps on the route');
-      return item.road;
-    };
     const stop = (id, letter) =>
       '<li class="timeline-end"><b>' +
       letter +
@@ -210,17 +211,19 @@ export function panels(index, lang) {
       '<h3>' +
       t('Orientačné body od štartu', 'Landmarks from the start') +
       '</h3>' +
+      (interactive && timeline.length ? '<p class="cue-help">' +
+        t('Vyber bod a priblíž si úsek na mape.', 'Choose a point to inspect it on the map.') +
+        '</p>' : '') +
       '<ol class="timeline">' +
       stop(route.from, 'A') +
       timeline
-        .map(
-          (item) =>
-            '<li><span>' +
-            esc(cue(item)) +
-            '</span><small>' +
-            distance(Math.round(item.at / 10) * 10) +
-            '</small></li>'
-        )
+        .map((item, i) => {
+          const label = '<span>' + esc(cue(item)) + '</span><small>' +
+            distance(Math.round(item.at / 10) * 10) + '</small>';
+          if (!interactive) return '<li>' + label + '</li>';
+          return '<li class="timeline-cue"><button data-action="cue" data-i="' + i +
+            '"><b>' + (i + 1) + '</b>' + label + icon('next', 16) + '</button></li>';
+        })
         .join('') +
       stop(route.to, 'B') +
       '</ol>' +
@@ -362,6 +365,7 @@ export function panels(index, lang) {
     warning,
     summary,
     placePanel,
+    cue,
     walkPanel,
     regionalPanel,
     guide,

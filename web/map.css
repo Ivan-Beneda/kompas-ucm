@@ -416,3 +416,8 @@
     font-size: 12px;
   }
 }
+
+.map-lines .waypoint text {
+  font: 800 15px var(--display);
+  font-variant-numeric: tabular-nums;
+}

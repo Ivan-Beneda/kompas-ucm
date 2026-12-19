@@ -190,3 +190,40 @@ export function cues(route, landmarks) {
   }
   return kept;
 }
+
+// A walking estimate is a duration in a typical day. No date, class record,
+// timetable or GPS position is needed or persisted for this calculation.
+export const buffers = [0, 5, 10, 15, 20, 30];
+export function departure(route, pace, arrival, reserve) {
+  if (route?.kind !== 'walk' || typeof arrival !== 'string' ||
+      !/^([01]\d|2[0-3]):[0-5]\d$/.test(arrival) || !buffers.includes(reserve)) return null;
+  const duration = minutes(route.distance, pace);
+  if (duration === null) return null;
+  const [hours, mins] = arrival.split(':').map(Number);
+  const mark = hours * 60 + mins - reserve;
+  const fmt = n => {
+    const m = ((n % 1440) + 1440) % 1440;
+    return {
+      time: String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'),
+      day: Math.floor(n / 1440),
+    };
+  };
+  return { leave: fmt(mark - duration), reach: fmt(mark), duration };
+}
+
+// Find the exact place on the walk nearest a cue, not the centroid of its
+// building or an invented GPS fix. Edges can be shorter than a metre.
+export function pointAlong(route, metre) {
+  if (route?.kind !== 'walk' || !Number.isFinite(metre) || !route.points.length) return null;
+  const { along, points } = route;
+  if (metre <= 0) return [...points[0]];
+  if (metre >= along.at(-1)) return [...points.at(-1)];
+  let lo = 0, hi = along.length - 1;
+  while (hi > lo + 1) {
+    const mid = Math.floor((lo + hi) / 2);
+    if (along[mid] < metre) lo = mid;
+    else hi = mid;
+  }
+  const fraction = (metre - along[lo]) / (along[hi] - along[lo]);
+  return points[lo].map((v, k) => v + (points[hi][k] - v) * fraction);
+}

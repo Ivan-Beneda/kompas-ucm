@@ -62,6 +62,14 @@ Poloha budovy sa aproximuje bodom na strane orientovanej k ulici. Bod sa prirad�
 
 Zo stanice po Nám. J. Herdu vychádza **1 883 m** v bežnom režime a **1 885 m** s vylúčením označených schodov. Zmena môže byť väčšia na iných trasách. Pri ceste zo stanice do budovy V Jame sú to **2 006 m** a **2 103 m**. Obe porovnania sa týkajú bodov pešej siete. Terénne meranie neprebehlo. Chýbajúci údaj v mape môže spôsobiť obchádzku alebo nevhodnú voľbu úseku. Neoverujeme bezbariérovosť, stavebné uzávery, nástupištia ani vnútro budov.
 
+### Odchod zo stanice a čítanie mapy
+
+Pri kontrole 18. 12. 2026 sa zhodovali odtlačky troch PDF z tabuľky vyššie s uloženými SHA-256. Išlo o manuál FPV 2026/27, legendu rozvrhov a príručku UCM z roku 2025. Zhoda súborov neoveruje dnešnú prevádzku budov.
+
+- **Kedy vyraziť.** Od zadaného času odčítame rezervu na nájdenie učebne a potom zaokrúhlený čas chôdze. Pri 1 883 m a tempe 4,8 km/h to pre 8.00 s rezervou päť minút dáva 7.55 pri budove a 7.31 odchod. Výpočet pracuje s modelovým dňom dlhým 1 440 minút. Pri prechode cez polnoc označí predchádzajúci deň. Neberie do úvahy zmenu letného času ani čakanie na priechodoch. Zvolený čas ostáva v pamäti otvorenej karty. Po úprave sa dá vytlačiť pre jednu trasu. Zdieľané odkazy a uložený plán ho neobsahujú.
+- **Kde je bod.** Číslo v zozname zodpovedá číslu na mape. Pre dominantu sa zvýrazní najbližší bod na trase, pre ulicu alebo schody začiatok úseku. Kumulatívna vzdialenosť určí hranu chodníka a pomer medzi jej koncami určí súradnice. Zobrazená vzdialenosť od štartu je zaokrúhlená na desiatky metrov. Zostávajúce minúty sú novým odhadom z daného miesta.
+- **Orientácia bez farieb.** Zásadu spoločných názvov v popise aj na mape ilustruje [Legible London od TfL](https://tfl.gov.uk/info-for/boroughs-and-communities/legible-london). Kompas pridáva textový itinerár a zhodné číslovanie. Kláves Escape vráti zameranie na práve prezeraný bod a ďalšie Escape na odhad trasy. Podklady k obsluhe z klávesnice sú [W3C k textovým alternatívam](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html) a [odporúčania pre modálne okná](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/). Konzultované 18. 12. 2026.
+
 ## Vizuálne podklady
 
 Farebnosť a typografia vychádzajú z [dizajn manuálu UCM, PDF v balíku ZIP](https://www.ucm.sk/files/sk/centra-podpory/oddelenie-prace-verejnostou/pre-media/design_guidelines.zip), najmä zo strán 46 a 58–59. Použité sú žltá `#ebd24b`, tmavá `#3d3935`, zelená FPV `#72c593` a ružová FMK `#ec008c`. Značka s dvoma šípkami, piktogramy a ilustrácie sú vlastnými prvkami Kompasu. Oficiálne logo školy sa nepoužíva.

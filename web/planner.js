@@ -1,7 +1,7 @@
 import { escape as esc, icon } from './glyphs.js';
 import { action, tool } from './interface.js';
 import { MAX_STOPS } from './catalogue.js';
-import { itinerary, minutes } from './walking.js';
+import { itinerary, minutes, departure } from './walking.js';
 import { fit } from './map.js';
 
 export function schedule(ui, plan, options, { shared = false, saved = true, paper = false } = {}) {
@@ -241,6 +241,20 @@ function printedMap(route, data) {
     '</svg>';
 }
 
+export function deadlineText(ui, options, route, paper = false) {
+  const { t } = ui;
+  const { pace, arrival } = options;
+  if (!arrival || (paper && !arrival.changed)) return '';
+  const result = departure(route, pace, arrival.time, arrival.reserve);
+  if (!result) return paper ? '' : t('Doplň čas príchodu', 'Enter an arrival time');
+  const when = value => value.time + (value.day < 0 ? t(' deň vopred', ' day before') : '');
+  const caption = arrival.changed ? t('Prísť do ', 'Arrive by ') : t('Príklad · do ', 'Example · by ');
+  const go = t('Vyraziť ', 'Leave at ') + when(result.leave);
+  if (paper) return '<p class="timed-walk"><b>' + go + '</b> · ' + caption + arrival.time +
+    ' · ' + t('rezerva ', 'buffer ') + arrival.reserve + ' min</p>';
+  return '<span>' + caption + arrival.time + '</span><strong>' + go + '</strong>';
+}
+
 export function printPage(ui, options, state, data, plan) {
   const { t, name } = ui;
   const route = options.route(state.from, state.to, options.avoidSteps);
@@ -255,6 +269,7 @@ export function printPage(ui, options, state, data, plan) {
   else if (route.kind === 'walk') {
     html +=
       ui.summary(state) +
+      deadlineText(ui, options, route, true) +
       printedMap(route, data)(name(route.from), name(route.to)) +
       ui.walkPanel(route, options.pace, data.landmarks);
   } else if (route.kind === 'regional') html += ui.summary(state) + ui.regionalPanel(route, true);

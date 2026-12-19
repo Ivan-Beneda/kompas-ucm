@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import data from '../web/streets.json' with { type: 'json' };
 import reference from './distances.json' with { type: 'json' };
-import { walkingMap, minutes, cues, itinerary } from '../web/walking.js';
+import { walkingMap, minutes, cues, itinerary, departure, pointAlong } from '../web/walking.js';
 import { fit } from '../web/map.js';
 
 const route = walkingMap(data);
@@ -51,6 +51,15 @@ test('All 72 ordered pairs in both step modes agree with independent Python Dijk
             cues(r, data.landmarks).some((c) => c.kind === 'steps'),
             false
           );
+        }
+        for (const { at } of cues(r, data.landmarks)) {
+          const pin = pointAlong(r, at);
+          assert.ok(pin.every(Number.isFinite));
+          const end = r.along.findIndex(m => m >= at);
+          assert.ok(end >= 0);
+          const a = r.points[Math.max(0, end - 1)], b = r.points[end];
+          const delta = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+          assert.ok(Math.abs(delta(a, pin) + delta(pin, b) - delta(a, b)) < 1e-8);
         }
         total++;
       }
@@ -135,4 +144,29 @@ test('Fitting each path covers its geometry on narrow and desktop viewports', ()
       }
     }
   }
+});
+
+test('A cue highlights a point along the path and clamps beyond either end', () => {
+  const walk = { kind: 'walk', points: [[0, 0], [3, 4], [3, 12]], along: [0, 5, 13] };
+  assert.deepEqual(pointAlong(walk, -8), [0, 0]);
+  assert.deepEqual(pointAlong(walk, 2.5), [1.5, 2]);
+  assert.deepEqual(pointAlong(walk, 7), [3, 6]);
+  assert.deepEqual(pointAlong(walk, 25), [3, 12]);
+  assert.equal(pointAlong(walk, NaN), null);
+  assert.equal(pointAlong(route('station', 'spacince'), 0), null);
+});
+
+test('Leave-by times use the chosen pace, whole minutes, day offsets and an explicit buffer', () => {
+  const walk = route('station', 'herdu');
+  assert.deepEqual(departure(walk, 4.8, '08:00', 5), {
+    leave: { time: '07:31', day: 0 }, reach: { time: '07:55', day: 0 }, duration: 24,
+  });
+  assert.deepEqual(departure(walk, 6, '00:05', 10), {
+    leave: { time: '23:36', day: -1 }, reach: { time: '23:55', day: -1 }, duration: 19,
+  });
+  assert.equal(departure(walk, 4.8, '00:05', 5).reach.day, 0);
+  for (const t of ['07:60', '', '24:00', 'foo', null]) assert.equal(departure(walk, 6, t, 5), null);
+  assert.equal(departure(walk, 10, '08:00', 5), null);
+  assert.equal(departure(walk, 6, '08:00', -5), null);
+  assert.equal(departure(route('station', 'spacince'), 6, '08:00', 5), null);
 });

@@ -193,8 +193,8 @@ test('Plans save public place IDs only. Shared previews require an explicit impo
     await act('append');
     assert.equal(await q('.schedule li').count(), 4);
     assert.match(await q('.plan-totals + p').innerText(), /excluded/);
-    await q('[data-action="earlier"][data-i="2"]').click();
-    await q('[data-action="remove"][data-i="3"]').click();
+    await act('earlier', '[data-i="2"]');
+    await act('remove', '[data-i="3"]');
     assert.equal(await q('.schedule li').count(), 3);
     const stored = () => page.evaluate(() => localStorage.getItem('kompas-ucm.stops/1'));
     const expected = '["station","vjame","herdu"]';
@@ -410,3 +410,44 @@ test(
       await page.waitForFunction((before) => window.latestHeight < before, height);
     })
 );
+
+test('Arrival stays private and the keyboard returns to the highlighted route cue', () =>
+  withPage(async ({ page, q, go, check, requests }) => {
+    for (const [width, lang] of [[288, 'sk'], [375, 'en'], [1366, 'sk']]) {
+      await page.setViewportSize({ width, height: 820 });
+      await go('?lang=' + lang + '#room=SMS35');
+      const original = page.url();
+      const net = requests.length;
+      await q('.arrival summary').press('Enter');
+      await q('#arrival-time').fill('09:20');
+      await q('#arrival-reserve').selectOption('10');
+      assert.match(await q('#leave-note').innerText(), /08:46/);
+      await q('#pace').selectOption('6');
+      assert.match(await q('#leave-note').innerText(), /08:51/);
+      assert.equal(page.url(), original);
+      assert.equal(await page.evaluate(() => localStorage.getItem('kompas-ucm.stops/1')), null);
+      const route = q('[data-action="route"]:visible').first();
+      await route.press('Enter');
+      const rows = q('.timeline-cue button');
+      await rows.nth(1).press('Enter');
+      await q('#expanded[open] .waypoint').waitFor();
+      assert.equal(await q('.waypoint text').textContent(), '2');
+      await q('[data-action="next-cue"]').press('Enter');
+      assert.equal(await q('.waypoint text').textContent(), '3');
+      assert.match(await q('#cue-bar h2').innerText(), /Trojičné námestie/);
+      await check();
+      await page.keyboard.press('Escape');
+      await rows.nth(2).waitFor();
+      assert.ok(await rows.nth(2).evaluate(e => document.activeElement === e));
+      await page.keyboard.press('Escape');
+      assert.ok(await route.evaluate(e => document.activeElement === e));
+      await check();
+      assert.ok(requests.slice(net).every(r => !/09(?::|%3A)20/.test(r.url)));
+      await page.emulateMedia({media:'print'});
+      const pdf = await page.pdf({preferCSSPageSize:true, printBackground:true});
+      assert.equal(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length, 1);
+      await page.emulateMedia({media:'screen'});
+      await go('?lang=' + lang + '#room=SM%C5%A021');
+      assert.equal(await q('#arrival-time').count(), 0);
+    }
+  }));

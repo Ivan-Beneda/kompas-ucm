@@ -436,7 +436,7 @@ function controls(t) {
 export function mountMap(root, { data, index, lang, onPin, onExpand }) {
   const t = (sk, en) => (lang ? en : sk);
   const view = { x: 0, y: 0, w: 0, h: 0, scale: 1 };
-  let controlBoxes = [];
+  let controlBoxes = [], marker = null;
   let route,
     overview = false,
     autoFit = true,
@@ -486,6 +486,15 @@ export function mountMap(root, { data, index, lang, onPin, onExpand }) {
     svg.style.setProperty('--weight', clamp(0.52 + scale, 0.68, 2.4));
     const pixels = route.points.map((p) => pointOnMap(view, p));
     const grid = ledger(view, pixels, controlBoxes);
+    let selected = '';
+    if (marker) {
+      const [x, y] = pointOnMap(view, marker.point);
+      grid.boxes.push([x - 22, y - 22, x + 22, y + 22]);
+      selected = `<g class="waypoint" transform="translate(${x} ${y})">
+        <circle r="19" fill="#fffefa" stroke="#3d3935" stroke-width="2"/>
+        <circle r="15" fill="#3d3935"/>
+        <text fill="white" text-anchor="middle" y="5">${marker.n}</text></g>`;
+    }
     const leaders = pinText(view, grid, pins, route, data, index, lang, overview, measure);
     const { html, stems } = guideText(view, grid, data, lang);
     get('.map-lines').innerHTML =
@@ -495,7 +504,7 @@ export function mountMap(root, { data, index, lang, onPin, onExpand }) {
       arrows(pixels) +
       '</g><g class="leaders">' +
       leaders +
-      '</g>';
+      '</g>' + selected;
     get('.cartography').innerHTML = html;
     const step = [10, 20, 50, 100, 200, 500, 1000].find((x) => x * scale > 42) || 1000;
     get('.map-scale i').style.width = step * scale + 'px';
@@ -624,7 +633,16 @@ export function mountMap(root, { data, index, lang, onPin, onExpand }) {
   });
   new ResizeObserver(resize).observe(root);
   return {
+    pinpoint(point, n) {
+      marker = point ? { point, n } : null;
+      if (!marker) return frame(false);
+      autoFit = overview = false;
+      [view.x, view.y] = point;
+      view.scale = clamp(root.clientWidth / 245, 1.15, 2.45);
+      resize();
+    },
     display(next) {
+      marker = null;
       route = next;
       for (const path of svg.querySelectorAll('.trip')) path.setAttribute('d', line(route.points));
       frame(false);

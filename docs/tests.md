@@ -1,6 +1,6 @@
 # Overenie Kompasu UCM
 
-Kontrola k 12. 12. 2026 sa týka lokálneho rozhrania a priložených dát. Testy neprechádzajú ulice v teréne a nepotvrdzujú aktuálnu dostupnosť budov.
+K 18. 12. 2026 obsahuje Kompas 15 testov v Node.js a deväť scenárov v prehliadači. Overujú lokálne rozhranie a priložené dáta. Priechodnosť ulíc a aktuálnu dostupnosť budov treba overiť v teréne.
 
 ## Kontrola výpočtov a rozhrania
 
@@ -13,8 +13,10 @@ node --test tests/*.test.mjs
 | Súbor | Počet | Čo sa kontroluje |
 |---|---:|---|
 | [catalogue.test.mjs](../tests/catalogue.test.mjs) | 4 | Dvojjazyčné údaje, odlišovanie SMS a SMŠ, nejasnosť H311, čísla ulíc, povolené odkazy a úpravy poradia |
-| [walking.test.mjs](../tests/walking.test.mjs) | 6 | Uzly, hrany, body pri budovách, vzdialenosti trás, časy, prerušená sieť, medzimestské úseky a výrezy |
+| [walking.test.mjs](../tests/walking.test.mjs) | 8 | Uzly, hrany, body pri budovách a na trase, vzdialenosti, časy odchodu, prerušená sieť, medzimestské úseky a výrezy |
 | [api.test.mjs](../tests/api.test.mjs) | 3 | Verejný katalóg, špecifické filtre, odmietnutie zápisu a oddelenie verejných súborov od vnútorných |
+
+Pôvodná sada z 12. 12. 2026 obsahovala šesť testov peších trás. Dňa 18. 12. 2026 pribudli dva testy pre polohu bodu na trase a výpočet času odchodu.
 
 Porovnanie prechádza 9 × 8 orientovaných dvojíc v oboch režimoch schodov. Referenciou je výstup Dijkstrovho algoritmu v Pythone v súbore [distances.json](../tests/distances.json). Nezávislá implementácia A* v JavaScripte musí dostať rovnakú dĺžku po zaokrúhlení na metre. Kontrola tiež vylúči každú hranu so schodmi v príslušnom režime.
 
@@ -34,7 +36,7 @@ $env:CHANNEL = 'msedge'
 npm run test:browser
 ```
 
-[Testy v Playwright](../tests/browser.mjs) spustia lokálny server na voľnom porte. Pokrývajú osem scenárov.
+[Testy v Playwright](../tests/browser.mjs) spustia lokálny server na voľnom porte. Pokrývajú deväť scenárov.
 
 1. Hľadanie cez klávesnicu, diakritika, odkaz na správnu legendu, konflikt čísel a nasmerovanie na regionálny spoj.
 2. Zmena tempa, vynechanie schodov, pohyb po mape, návrat k výrezu, prepnutie cieľa aj výmena smeru.
@@ -44,6 +46,9 @@ npm run test:browser
 6. Výpadok mapového súboru so zachovaným vyhľadávaním a zdrojmi.
 7. Portfólio s vloženou aplikáciou rovnakej domény. Sleduje sa správa `lab-height` po načítaní a zmene šírky a poloha dialógu v zobrazenom výreze.
 8. Dve karty s rovnakým plánom v slovenčine a angličtine. Zmena v druhej karte zachová vybrané ďalšie miesto a zruší staré potvrdenie vyprázdnenia. Skúška súbehu podrží zámok Web Locks, kým obe karty nezačnú zapisovať rovnakú verziu. Druhá úprava čaká na nové potvrdenie. Doplnené 13. 12. 2026.
+9. Výpočet odchodu sa mení spolu s tempom. Ulica i dominanta sa dajú vybrať z klávesnice. Dvojitý návrat cez Escape obnoví zameranie. Tlač cesty na Nám. J. Herdu po úprave času zaberie jeden list A4 aj pri spustení z 288 px. Pri medzimestskom cieli chýba pole na peší odhad.
+
+Doplnené 18. 12. 2026. Jednotkové testy zahŕňajú prechod cez polnoc, odmietnutie chybných časov a polohu bodov na príslušnej hrane všetkých 144 trás. Samostatná lokálna kontrola v Edge prešla počiatočnou mapou, nastavením príchodu, zoznamom bodov aj detailom mapy v šírkach 288, 375, 740, 956, 1 110 a 1 366 px. Automatická kontrola axe-core pri týchto 24 zobrazeniach nehlásila porušenie pravidiel. Úplná zhoda s WCAG ani priechodnosť v teréne sa tým nepotvrdzuje.
 
 Karty pred zápisom porovnávajú aktuálne poradie s poslednou načítanou verziou. Prehliadače s podporou Web Locks vykonávajú porovnanie a zápis pod spoločným zámkom. Bez tejto podpory zostáva kontrola aktuálneho poradia, ktorá pri súčasnom zápise neposkytuje rovnakú záruku.
 
